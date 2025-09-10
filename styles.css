@@ -1,0 +1,88 @@
+/* Visual simples e responsivo */
+:root{
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --accent: #3b82f6;
+  --accent-2: #16a34a;
+  --muted: #6b7280;
+}
+
+*{box-sizing: border-box;}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+
+body{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: linear-gradient(180deg, #f3f6fb, var(--bg));
+  padding:24px;
+}
+
+.game{
+  width: 100%;
+  max-width: 420px;
+  background: var(--card);
+  border-radius:12px;
+  padding:28px;
+  box-shadow: 0 10px 30px rgba(15,23,42,0.08);
+  text-align:center;
+}
+
+h1{margin:0 0 8px;font-size:22px;}
+.explain{color:var(--muted); margin:0 0 18px; font-size:14px;}
+
+.controls{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  margin-bottom:16px;
+  flex-wrap:wrap;
+}
+
+input[type="number"]{
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid #e6e9ee;
+  width: 100%;
+  max-width: 220px;
+  font-size:15px;
+}
+
+button{
+  padding:10px 14px;
+  border-radius:8px;
+  border: none;
+  cursor:pointer;
+  font-weight:600;
+  font-size:14px;
+  color:white;
+  background: var(--accent);
+  transition: transform .08s ease, opacity .12s ease;
+}
+
+button:active{ transform: translateY(1px); }
+button.secondary{
+  background:transparent;
+  color:var(--muted);
+  border:1px solid #e6e9ee;
+  font-weight:600;
+}
+
+.mensagem{
+  margin:8px 0 6px;
+  font-size:16px;
+  min-height:40px;
+}
+
+.tentativas{ color:var(--muted); margin:0; font-size:14px; }
+
+.success{ color: var(--accent-2); font-weight:700; }
+.warning{ color: #b45309; font-weight:700; }
+.error{ color: #dc2626; font-weight:700; }
+
+/* responsivo */
+@media (max-width:420px){
+  .controls{gap:8px}
+  button{width:100%;}
+  input[type="number"]{max-width:100%;}
+}
